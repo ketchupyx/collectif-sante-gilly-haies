@@ -313,3 +313,8 @@ p { margin: 0 0 1em; }
   border-left: 3px solid var(--color-accent); border-radius: 6px;
   padding: 0.6rem 0.8rem;
 }
+
+.card-contacts { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.6rem; font-size: 0.95rem; }
+.card-contacts li span { display: block; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-muted); font-weight: 600; }
+.card-contacts a { font-weight: 700; font-size: 1.05rem; }
+.card-contacts small { color: var(--color-muted); }
