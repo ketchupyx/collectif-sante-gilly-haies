@@ -222,7 +222,7 @@ p { margin: 0 0 1em; }
 .card-urgent { border-color: #fecaca; background: var(--color-urgent-bg); }
 .card-urgent .big-number a { color: var(--color-urgent); }
 
-.big-number { font-size: 2.6rem; font-weight: 800; line-height: 1; margin: 0.25rem 0 1rem; }
+.big-number { font-size: clamp(1.75rem, 2.5vw + 0.5rem, 2.6rem); font-weight: 800; line-height: 1.1; margin: 0.25rem 0 1rem; white-space: nowrap; }
 .big-number a { text-decoration: none; }
 
 .card-contact { text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
@@ -306,4 +306,10 @@ p { margin: 0 0 1em; }
   flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%;
   background: var(--color-primary-light); color: var(--color-primary-dark);
   display: grid; place-items: center; font-weight: 700; font-size: 0.95rem;
+}
+
+.card-note {
+  font-size: 0.95rem; background: #fef3c7; color: #78350f;
+  border-left: 3px solid var(--color-accent); border-radius: 6px;
+  padding: 0.6rem 0.8rem;
 }
