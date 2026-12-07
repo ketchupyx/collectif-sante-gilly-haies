@@ -32,7 +32,6 @@ puis aller sur http://localhost:8000.
 Les éléments surlignés en jaune (classe `a-confirmer`) sont à vérifier avec l'équipe.
 Une fois validés, retirer la classe.
 
-- [ ] **Horaires d'ouverture** : les sources divergent (7h30–19h selon le Guide Social, 8h–18h selon Google).
 - [ ] **Numéro de garde** : 1733 (numéro national du médecin de garde) — à confirmer pour le Grand Charleroi.
 - [ ] Modalités d'inscription des nouveaux patients.
 - [ ] Logo officiel, photos des locaux et de l'équipe.
