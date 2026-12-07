@@ -29,12 +29,10 @@ puis aller sur http://localhost:8000.
 
 ## À valider avant la mise en ligne
 
-Les éléments surlignés en jaune (classe `a-confirmer`) sont à vérifier avec l'équipe.
-Une fois validés, retirer la classe.
+La classe CSS `a-confirmer` permet de surligner en jaune une info à vérifier avec l'équipe.
 
-- [ ] **Numéro de garde** : 1733 (numéro national du médecin de garde) — à confirmer pour le Grand Charleroi.
 - [ ] Modalités d'inscription des nouveaux patients.
 - [ ] Logo officiel, photos des locaux et de l'équipe.
-- [ ] Présentation de l'équipe (médecins, infirmier·es, accueil…).
+- [ ] Photos et éventuelles précisions sur l'équipe (langues, domaines particuliers).
 - [ ] Mentions légales, n° d'entreprise de l'ASBL, politique de confidentialité (RGPD).
 - [ ] Nom de domaine et hébergement (ex. GitHub Pages, Netlify).
