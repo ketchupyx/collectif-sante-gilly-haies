@@ -10,7 +10,9 @@ if (header) {
   let ticking = false;
   const onScroll = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    header.classList.toggle('is-scrolled', window.scrollY > 12);
+    // seuil avec marge pour éviter tout va-et-vient autour de la limite
+    if (window.scrollY > 24) header.classList.add('is-scrolled');
+    else if (window.scrollY < 4) header.classList.remove('is-scrolled');
     header.style.setProperty('--progress', max > 0 ? Math.min(window.scrollY / max, 1) : 0);
     ticking = false;
   };
