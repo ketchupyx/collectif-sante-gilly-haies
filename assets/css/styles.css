@@ -287,17 +287,7 @@ p { margin: 0 0 1em; }
 .hours-notes { padding-left: 1.2rem; margin: 1.25rem 0 0; display: grid; gap: 0.5rem; }
 
 /* ---------- Équipe ---------- */
-.team { display: grid; grid-template-columns: 1.7fr 1.15fr 1fr; gap: 1.5rem; }
-@media (max-width: 960px) { .team { grid-template-columns: 1fr 1fr; } .team-group:first-child { grid-column: 1 / -1; } }
-@media (max-width: 640px) { .team { grid-template-columns: 1fr; } }
-.team-group {
-  background: #fff; border: 1px solid var(--color-border);
-  border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow);
-}
-.team-group h3 { color: var(--color-primary-dark); margin-bottom: 1rem; }
 .people { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
-.team-group:first-child .people { grid-template-columns: 1fr 1fr; }
-@media (max-width: 640px) { .team-group:first-child .people { grid-template-columns: 1fr; } }
 .person { display: flex; align-items: center; gap: 0.8rem; }
 .person strong { display: block; line-height: 1.3; }
 .role { display: block; font-size: 0.88rem; color: var(--color-muted); }
@@ -354,3 +344,158 @@ p { margin: 0 0 1em; }
 .job h3 { margin-top: 1.75rem; color: var(--color-primary-dark); }
 .job .checklist { margin-bottom: 0.5rem; }
 .job .btn { margin-top: 0.5rem; }
+
+/* ---------- Pôles (schéma interactif) ---------- */
+.sectors {
+  --c-medical: #0f766e;  --t-medical: #ccfbf1;
+  --c-infirmier: #c2410c; --t-infirmier: #ffedd5;
+  --c-kine: #2f7a4f;     --t-kine: #dcfce7;
+  --c-accueil: #1f4e79;  --t-accueil: #dbeafe;
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem); align-items: center;
+}
+.sectors-hint { color: var(--color-muted); margin: 0; }
+
+.sectors-diagram {
+  position: relative; width: 100%; max-width: 500px; aspect-ratio: 1;
+  margin-inline: auto;
+}
+.sectors-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+.orbit { fill: none; stroke: #b8d8d3; stroke-width: 2.5; vector-effect: non-scaling-stroke;
+  stroke-dasharray: 6 9; transform-box: fill-box; transform-origin: center; }
+.orbit--outer { stroke: #d5e7e4; animation: orbit-spin 90s linear infinite; }
+.orbit--inner { animation: orbit-spin 60s linear infinite reverse; }
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+
+.sector-link { fill: none; stroke: #c9dcd9; stroke-width: 3; vector-effect: non-scaling-stroke;
+  stroke-linecap: round; transition: stroke 0.35s, opacity 0.35s; }
+.js .sectors .sector-link { stroke-dasharray: 100; stroke-dashoffset: 100; }
+.js .sectors.is-visible .sector-link { stroke-dashoffset: 0; transition: stroke-dashoffset 1s ease-out 0.3s, stroke 0.35s; }
+
+/* lien actif : couleur + flux animé */
+.sectors[data-active="medical"] .sector-link--medical,
+.sectors[data-active="infirmier"] .sector-link--infirmier,
+.sectors[data-active="kine"] .sector-link--kine,
+.sectors[data-active="accueil"] .sector-link--accueil {
+  stroke: var(--active-color); stroke-dasharray: 3 4; stroke-dashoffset: 0;
+  animation: link-flow 1.2s linear infinite;
+}
+@keyframes link-flow { to { stroke-dashoffset: -14; } }
+.sectors[data-active="medical"] { --active-color: var(--c-medical); --active-tint: var(--t-medical); }
+.sectors[data-active="infirmier"] { --active-color: var(--c-infirmier); --active-tint: var(--t-infirmier); }
+.sectors[data-active="kine"] { --active-color: var(--c-kine); --active-tint: var(--t-kine); }
+.sectors[data-active="accueil"] { --active-color: var(--c-accueil); --active-tint: var(--t-accueil); }
+
+.sectors-core {
+  position: absolute; left: 50%; top: 50%; width: 30%; aspect-ratio: 1;
+  transform: translate(-50%, -50%); border-radius: 50%; background: #fff;
+  display: grid; place-items: center;
+  box-shadow: 0 10px 30px rgba(15, 118, 110, 0.15), 0 0 0 6px rgba(255, 255, 255, 0.6);
+}
+.sectors-core img { width: 72%; height: auto; }
+.sectors-core::after {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
+  border: 2px solid var(--active-color, var(--color-primary)); opacity: 0;
+  animation: core-pulse 3s ease-out infinite; transition: border-color 0.35s;
+}
+@keyframes core-pulse { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(1.35); opacity: 0; } }
+
+.sector-node {
+  --c: var(--c-medical); --t: var(--t-medical);
+  position: absolute; left: var(--x); top: var(--y); width: 21%; aspect-ratio: 1;
+  transform: translate(-50%, -50%); padding: 0; border: 0; background: none;
+  cursor: pointer; font: inherit; color: var(--c);
+}
+.sector-node--infirmier { --c: var(--c-infirmier); --t: var(--t-infirmier); }
+.sector-node--kine { --c: var(--c-kine); --t: var(--t-kine); }
+.sector-node--accueil { --c: var(--c-accueil); --t: var(--t-accueil); }
+
+.sector-bubble {
+  position: relative; display: grid; place-items: center; width: 100%; height: 100%;
+  border-radius: 50%; background: #fff; border: 3px solid var(--t);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s, border-color 0.3s, box-shadow 0.3s, opacity 0.3s;
+}
+.sector-bubble svg { width: 44%; height: 44%; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.sector-label {
+  position: absolute; left: 50%; top: calc(100% + 0.5rem); transform: translateX(-50%);
+  white-space: nowrap; font-weight: 800; margin-top: 0.45rem; font-size: clamp(0.85rem, 1.6vw, 1.05rem);
+  letter-spacing: -0.01em; transition: opacity 0.3s;
+}
+.sector-node--medical .sector-label, .sector-node--infirmier .sector-label { top: auto; bottom: calc(100% + 0.95rem); margin-top: 0; }
+
+/* entrée en scène */
+.js .sectors .sector-node { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+.js .sectors.is-visible .sector-node {
+  opacity: 1; transform: translate(-50%, -50%) scale(1);
+  transition: opacity 0.5s ease-out, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(0.15s * var(--i) + 0.2s);
+}
+
+/* survol et sélection */
+.sector-node:hover .sector-bubble { transform: scale(1.06); }
+.sector-node[aria-selected="true"] .sector-bubble {
+  transform: scale(1.14); background: var(--c); border-color: var(--c); color: #fff;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--c) 40%, transparent);
+}
+.sector-node[aria-selected="true"] .sector-bubble svg { transform: rotate(-8deg) scale(1.05); }
+.sector-node[aria-selected="true"] .sector-bubble::after {
+  content: ""; position: absolute; inset: -8px; border-radius: 50%;
+  border: 2px solid var(--c); animation: node-ring 1.8s ease-out infinite;
+}
+@keyframes node-ring { 0% { transform: scale(0.9); opacity: 0.7; } 100% { transform: scale(1.3); opacity: 0; } }
+.sector-node[aria-selected="false"] .sector-bubble svg { opacity: 0.7; }
+.sector-node[aria-selected="false"]:hover .sector-bubble svg { opacity: 1; }
+.sector-node:focus-visible { outline: none; }
+.sector-node:focus-visible .sector-bubble { outline: 3px solid var(--color-accent); outline-offset: 4px; }
+
+/* panneau d'information */
+.sectors-panels { position: relative; display: grid; }
+.js .sector-panel { grid-area: 1 / 1; align-self: start; }
+.js .sector-panel[hidden] { display: block; visibility: hidden; }
+.sector-panel {
+  background: #fff; border-radius: var(--radius); box-shadow: var(--shadow);
+  border: 1px solid var(--color-border); border-top: 5px solid var(--c-medical);
+  padding: clamp(1.5rem, 3vw, 2rem);
+}
+.sector-panel--infirmier { border-top-color: var(--c-infirmier); }
+.sector-panel--kine { border-top-color: var(--c-kine); }
+.sector-panel--accueil { border-top-color: var(--c-accueil); }
+.sector-panel h3 { font-size: 1.4rem; margin-bottom: 0.35rem; }
+.sector-panel--medical h3 { color: var(--c-medical); }
+.sector-panel--infirmier h3 { color: var(--c-infirmier); }
+.sector-panel--kine h3 { color: var(--c-kine); }
+.sector-panel--accueil h3 { color: var(--c-accueil); }
+.sector-panel > p { color: var(--color-muted); }
+.sector-panel .people { grid-template-columns: 1fr 1fr; gap: 0.9rem 1.25rem; }
+.sector-panel--medical .avatar { background: var(--t-medical); color: var(--c-medical); }
+.sector-panel--infirmier .avatar { background: var(--t-infirmier); color: var(--c-infirmier); }
+.sector-panel--kine .avatar { background: var(--t-kine); color: var(--c-kine); }
+.sector-panel--accueil .avatar { background: var(--t-accueil); color: var(--c-accueil); }
+.sector-panel--kine .people, .sector-panel--infirmier .people, .sector-panel--accueil .people { grid-template-columns: 1fr; }
+.js .sector-panel:not([hidden]) { animation: panel-in 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.js .sector-panel:not([hidden]) .person { animation: panel-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.js .sector-panel .person:nth-child(2) { animation-delay: 0.05s; }
+.js .sector-panel .person:nth-child(3) { animation-delay: 0.1s; }
+.js .sector-panel .person:nth-child(4) { animation-delay: 0.15s; }
+.js .sector-panel .person:nth-child(5) { animation-delay: 0.2s; }
+.js .sector-panel .person:nth-child(6) { animation-delay: 0.25s; }
+@keyframes panel-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* sans JavaScript : tous les pôles sont listés */
+html:not(.js) .sector-panel[hidden] { display: block; margin-top: 1rem; }
+html:not(.js) .sector-node { cursor: default; }
+
+@media (max-width: 860px) {
+  .sectors { grid-template-columns: 1fr; }
+  .sectors-diagram { max-width: 400px; }
+}
+@media (max-width: 480px) {
+  .sectors-diagram { width: 88%; }
+  .sector-panel .people { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit, .sectors-core::after, .sector-node[aria-selected="true"] .sector-bubble::after,
+  .sectors .sector-link { animation: none !important; }
+}

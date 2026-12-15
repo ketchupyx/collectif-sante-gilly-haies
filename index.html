@@ -33,6 +33,7 @@
     "isAcceptingNewPatients": false
   }
   </script>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -230,71 +231,119 @@
         <header class="section-header">
           <p class="eyebrow">Notre équipe</p>
           <h2>Les soignants de la maison médicale</h2>
+          <p class="sectors-hint">Choisissez un pôle pour découvrir qui vous accueille.</p>
         </header>
 
-        <div class="team">
-          <div class="team-group">
-            <h3>Médecins généralistes</h3>
+        <div class="sectors" data-active="medical">
+          <div class="sectors-diagram">
+            <svg class="sectors-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="orbit orbit--outer" cx="50" cy="50" r="46"/>
+              <circle class="orbit orbit--inner" cx="50" cy="50" r="36.8"/>
+            <path class="sector-link sector-link--medical" d="M50 50 Q42 30 24 24" pathLength="100"/>
+            <path class="sector-link sector-link--infirmier" d="M50 50 Q58 30 76 24" pathLength="100"/>
+            <path class="sector-link sector-link--kine" d="M50 50 Q42 70 24 76" pathLength="100"/>
+            <path class="sector-link sector-link--accueil" d="M50 50 Q58 70 76 76" pathLength="100"/>
+            </svg>
+            <div class="sectors-core" aria-hidden="true">
+              <img src="assets/img/emblem-csgh.png" alt="" width="192" height="192">
+            </div>
+            <div class="sectors-nodes" role="tablist" aria-label="Pôles de la maison médicale">
+          <button class="sector-node sector-node--medical" style="--x:24%;--y:24%;--i:0" role="tab" id="tab-medical" aria-controls="panel-medical" aria-selected="true" tabindex="0" data-sector="medical">
+            <span class="sector-bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 8a3 3 0 0 0-1 5.83V15a4 4 0 0 1-8 0v-.08A6 6 0 0 0 15 9V3h-3v2h1v4a4 4 0 0 1-8 0V5h1V3H3v6a6 6 0 0 0 5 5.92V15a6 6 0 0 0 12 0v-1.17A3 3 0 0 0 19 8Zm0 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></span>
+            <span class="sector-label">Médical</span>
+          </button>
+          <button class="sector-node sector-node--infirmier" style="--x:76%;--y:24%;--i:1" role="tab" id="tab-infirmier" aria-controls="panel-infirmier" aria-selected="false" tabindex="-1" data-sector="infirmier">
+            <span class="sector-bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2Z"/></svg></span>
+            <span class="sector-label">Infirmier</span>
+          </button>
+          <button class="sector-node sector-node--kine" style="--x:24%;--y:76%;--i:2" role="tab" id="tab-kine" aria-controls="panel-kine" aria-selected="false" tabindex="-1" data-sector="kine">
+            <span class="sector-bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3A7.3 7.3 0 0 0 19 13v-2a5 5 0 0 1-4.3-2.4l-1-1.6a2 2 0 0 0-1.7-1c-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7Z"/></svg></span>
+            <span class="sector-label">Kinésithérapie</span>
+          </button>
+          <button class="sector-node sector-node--accueil" style="--x:76%;--y:76%;--i:3" role="tab" id="tab-accueil" aria-controls="panel-accueil" aria-selected="false" tabindex="-1" data-sector="accueil">
+            <span class="sector-bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1a9 9 0 0 0-9 9v7a3 3 0 0 0 3 3h3v-8H5v-2a7 7 0 0 1 14 0v2h-4v8h4v1h-7v2h6a3 3 0 0 0 3-3V10a9 9 0 0 0-9-9Z"/></svg></span>
+            <span class="sector-label">Accueil</span>
+          </button>
+            </div>
+          </div>
+
+          <div class="sectors-panels">
+          <div class="sector-panel sector-panel--medical" role="tabpanel" id="panel-medical" aria-labelledby="tab-medical" tabindex="0">
+            <h3>Pôle médical</h3>
+            <p>Six médecins généralistes assurent les consultations, sur rendez-vous.</p>
             <ul class="people">
-            <li class="person">
-              <span class="avatar" aria-hidden="true">SB</span>
-              <span><strong>Dr Sophie Beuken</strong></span>
-            </li>
-            <li class="person">
-              <span class="avatar" aria-hidden="true">MD</span>
-              <span><strong>Dr Martine Dedobbeleer</strong></span>
-            </li>
-            <li class="person">
-              <span class="avatar" aria-hidden="true">MF</span>
-              <span><strong>Dr Marie-Charlotte Forrest</strong></span>
-            </li>
-            <li class="person">
-              <span class="avatar" aria-hidden="true">AG</span>
-              <span><strong>Dr Agnès Goreux</strong></span>
-            </li>
-            <li class="person">
-              <span class="avatar" aria-hidden="true">LH</span>
-              <span><strong>Dr Louis Heremans</strong></span>
-            </li>
-            <li class="person">
-              <span class="avatar" aria-hidden="true">GM</span>
-              <span><strong>Dr Garo Momjian</strong></span>
-            </li>
+                <li class="person">
+                  <span class="avatar" aria-hidden="true">SB</span>
+                  <span><strong>Dr Sophie Beuken</strong></span>
+                </li>
+                <li class="person">
+                  <span class="avatar" aria-hidden="true">MD</span>
+                  <span><strong>Dr Martine Dedobbeleer</strong></span>
+                </li>
+                <li class="person">
+                  <span class="avatar" aria-hidden="true">MF</span>
+                  <span><strong>Dr Marie-Charlotte Forrest</strong></span>
+                </li>
+                <li class="person">
+                  <span class="avatar" aria-hidden="true">AG</span>
+                  <span><strong>Dr Agnès Goreux</strong></span>
+                </li>
+                <li class="person">
+                  <span class="avatar" aria-hidden="true">LH</span>
+                  <span><strong>Dr Louis Heremans</strong></span>
+                </li>
+                <li class="person">
+                  <span class="avatar" aria-hidden="true">GM</span>
+                  <span><strong>Dr Garo Momjian</strong></span>
+                </li>
             </ul>
           </div>
-          <div class="team-group">
-            <h3>Kinésithérapeutes</h3>
+          <div class="sector-panel sector-panel--infirmier" role="tabpanel" id="panel-infirmier" aria-labelledby="tab-infirmier" tabindex="0" hidden>
+            <h3>Pôle infirmier</h3>
+            <p>Trois infirmières, au dispensaire (lundi, mercredi et vendredi) et à domicile tous les jours.</p>
             <ul class="people">
-            <li class="person">
-              <span class="avatar" aria-hidden="true">LA</span>
-              <span><strong>Laurent Adamski</strong><span class="role">Consultations en soirée</span></span>
-            </li>
-            <li class="person">
-              <span class="avatar" aria-hidden="true">MD</span>
-              <span><strong>Magali Delfin Diaz</strong><span class="role">Consultations le matin</span></span>
-            </li>
-            <li class="person">
-              <span class="avatar" aria-hidden="true">FW</span>
-              <span><strong>Frédéric Wybo</strong><span class="role">Consultations l'après-midi</span></span>
-            </li>
+                <li class="person">
+                  <span class="avatar" aria-hidden="true">VA</span>
+                  <span><strong>Valérie Alloin</strong></span>
+                </li>
+                <li class="person">
+                  <span class="avatar" aria-hidden="true">DA</span>
+                  <span><strong>Demet Aygul</strong></span>
+                </li>
+                <li class="person">
+                  <span class="avatar" aria-hidden="true">LB</span>
+                  <span><strong>Laetitia Bonso</strong></span>
+                </li>
             </ul>
           </div>
-          <div class="team-group">
-            <h3>Infirmières</h3>
+          <div class="sector-panel sector-panel--kine" role="tabpanel" id="panel-kine" aria-labelledby="tab-kine" tabindex="0" hidden>
+            <h3>Kinésithérapie</h3>
+            <p>Trois kinésithérapeutes, sur rendez-vous, du matin jusqu'en soirée.</p>
             <ul class="people">
-            <li class="person">
-              <span class="avatar" aria-hidden="true">VA</span>
-              <span><strong>Valérie Alloin</strong></span>
-            </li>
-            <li class="person">
-              <span class="avatar" aria-hidden="true">DA</span>
-              <span><strong>Demet Aygul</strong></span>
-            </li>
-            <li class="person">
-              <span class="avatar" aria-hidden="true">LB</span>
-              <span><strong>Laetitia Bonso</strong></span>
-            </li>
+                <li class="person">
+                  <span class="avatar" aria-hidden="true">LA</span>
+                  <span><strong>Laurent Adamski</strong><span class="role">Consultations en soirée</span></span>
+                </li>
+                <li class="person">
+                  <span class="avatar" aria-hidden="true">MD</span>
+                  <span><strong>Magali Delfin Diaz</strong><span class="role">Consultations le matin</span></span>
+                </li>
+                <li class="person">
+                  <span class="avatar" aria-hidden="true">FW</span>
+                  <span><strong>Frédéric Wybo</strong><span class="role">Consultations l'après-midi</span></span>
+                </li>
             </ul>
+          </div>
+          <div class="sector-panel sector-panel--accueil" role="tabpanel" id="panel-accueil" aria-labelledby="tab-accueil" tabindex="0" hidden>
+            <h3>Accueil</h3>
+            <p>Notre secrétariat vous accueille sur place et au téléphone, du lundi au vendredi.</p>
+            <ul class="people">
+                <li class="person">
+                  <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 1a9 9 0 0 0-9 9v7a3 3 0 0 0 3 3h3v-8H5v-2a7 7 0 0 1 14 0v2h-4v8h4v1h-7v2h6a3 3 0 0 0 3-3V10a9 9 0 0 0-9-9Z"/></svg></span>
+                  <span><strong><a href="tel:+3271285577">071 28 55 77</a></strong><span class="role">Rendez-vous et questions pratiques</span></span>
+                </li>
+            </ul>
+          </div>
           </div>
         </div>
       </div>
