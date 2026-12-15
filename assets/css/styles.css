@@ -468,12 +468,11 @@ p { margin: 0 0 1em; }
 .sector-panel--kine h3 { color: var(--c-kine); }
 .sector-panel--accueil h3 { color: var(--c-accueil); }
 .sector-panel > p { color: var(--color-muted); }
-.sector-panel .people { grid-template-columns: 1fr 1fr; gap: 0.9rem 1.25rem; }
+.sector-panel .people { grid-template-columns: 1fr; gap: 0.8rem; }
 .sector-panel--medical .avatar { background: var(--t-medical); color: var(--c-medical); }
 .sector-panel--infirmier .avatar { background: var(--t-infirmier); color: var(--c-infirmier); }
 .sector-panel--kine .avatar { background: var(--t-kine); color: var(--c-kine); }
 .sector-panel--accueil .avatar { background: var(--t-accueil); color: var(--c-accueil); }
-.sector-panel--kine .people, .sector-panel--infirmier .people, .sector-panel--accueil .people { grid-template-columns: 1fr; }
 .js .sector-panel:not([hidden]) { animation: panel-in 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 .js .sector-panel:not([hidden]) .person { animation: panel-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 .js .sector-panel .person:nth-child(2) { animation-delay: 0.05s; }
@@ -493,9 +492,10 @@ html:not(.js) .sector-node { cursor: default; }
 }
 @media (max-width: 480px) {
   .sectors-diagram { width: 88%; }
-  .sector-panel .people { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .orbit, .sectors-core::after, .sector-node[aria-selected="true"] .sector-bubble::after,
   .sectors .sector-link { animation: none !important; }
 }
+.sector-panel .person strong { white-space: nowrap; }
+@media (min-width: 861px) { .js .sector-panel { align-self: center; } }
