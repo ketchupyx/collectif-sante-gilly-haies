@@ -9,7 +9,9 @@ Site vitrine de la maison médicale **Collectif de Santé de Gilly-Haies** (Gill
 ## Structure
 
 ```
-index.html            Page unique (accueil, services, horaires, garde, accès, contact)
+index.html            Accueil, services, équipe, horaires, garde, FAQ, accès et contact
+jobs.html             Offres d’emploi
+sitemap.xml           Les deux URL canoniques du site
 assets/css/styles.css Styles
 assets/js/main.js     Menu mobile
 assets/img/           Favicon et images
@@ -27,54 +29,32 @@ python3 -m http.server 8000
 
 puis aller sur http://localhost:8000.
 
-## Mise en ligne sur Render
+## Référencement et futur domaine
 
-Le site est statique : Render le sert tel quel, sans étape de build.
-Chaque modification poussée sur `main` est redéployée automatiquement.
+Les sources ciblent actuellement GitHub Pages. Elles fonctionnent aussi en local.
+Pour préparer une copie pour un autre hébergeur, remplacer l’adresse d’exemple
+par la future adresse publique complète, avec son éventuel sous-dossier.
+Depuis la racine du projet, avec Node.js 22 ou plus récent, lancer
 
-### 1. Créer le site
-1. Se connecter sur https://dashboard.render.com (« Sign in with GitHub »).
-2. **New → Static Site**.
-3. Si le dépôt n'apparaît pas : **Configure account** → autoriser Render à accéder à
-   `ketchupyx/collectif-sante-gilly-haies`.
-4. Réglages :
+```sh
+node scripts/preparer-site.mjs https://www.exemple.be/
+```
 
-   | Champ | Valeur |
-   |---|---|
-   | Name | `collectif-sante-gilly-haies` |
-   | Branch | `main` |
-   | Root Directory | *(vide)* |
-   | Build Command | *(vide)* |
-   | Publish Directory | `.` |
+Le script crée un dossier `dist` sans publier le site. Il actualise les URL
+canoniques, les aperçus de partage, les données structurées et le sitemap.
+Il crée aussi `robots.txt` si le site est à la racine du domaine.
+Si `dist` existe déjà, le renommer avant de relancer la commande.
+Publier uniquement son contenu pour garder les fichiers d’impression hors du site.
 
-5. **Deploy Static Site**. Le site est alors visible sur `https://<name>.onrender.com`.
-
-### 2. Brancher le domaine csgh.be
-1. Dans le site Render : **Settings → Custom Domains → Add** → `csgh.be`
-   (Render ajoute `www.csgh.be` automatiquement).
-2. Demander au gestionnaire DNS (Cloudflare) d'ajouter :
-
-   | Type | Nom | Cible | Proxy |
-   |---|---|---|---|
-   | CNAME | `@` | `<name>.onrender.com` | DNS only |
-   | CNAME | `www` | `<name>.onrender.com` | DNS only |
-
-   - SSL/TLS Cloudflare en mode **Full** ; supprimer les éventuels enregistrements **AAAA**.
-   - **Ne pas toucher aux enregistrements e-mail** (MX, TXT SPF, CNAME autodiscover).
-3. Dans Render, cliquer sur **Verify** (quelques minutes à quelques heures après l'ajout DNS).
-   Le certificat HTTPS est créé automatiquement.
-
-### 3. Après la mise en ligne
-- Remplacer `https://ketchupyx.github.io/collectif-sante-gilly-haies/` par `https://www.csgh.be/`
-  dans les balises `og:image` et `logo` de `index.html` et `jobs.html`.
-- Désactiver GitHub Pages (Settings → Pages) pour ne garder qu'une seule version en ligne.
+Après la migration, rediriger si possible les anciennes pages vers leurs
+équivalents, vérifier les URL dans Google Search Console et soumettre
+`sitemap.xml`. Mettre à jour les données JSON-LD en même temps que les
+horaires, services, coordonnées, conditions d’inscription ou offres d’emploi.
 
 ## À valider avant la mise en ligne
-
-La classe CSS `a-confirmer` permet de surligner en jaune une info à vérifier avec l'équipe.
 
 - [ ] Modalités d'inscription des nouveaux patients.
 - [ ] Logo officiel, photos des locaux et de l'équipe.
 - [ ] Photos et éventuelles précisions sur l'équipe (langues, domaines particuliers).
 - [ ] Mentions légales, n° d'entreprise de l'ASBL, politique de confidentialité (RGPD).
-- [ ] Nom de domaine csgh.be branché sur Render (voir ci-dessus).
+- [ ] Nom de domaine et hébergement définitifs.

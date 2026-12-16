@@ -93,7 +93,7 @@ if (navList) {
 // Apparition douce des blocs au défilement
 if (!reduceMotion && 'IntersectionObserver' in window) {
   const groups = [
-    '.hero-text', '.hero-aside', '.section-header', '.cards', '.two-cols > *',
+    '.section-header', '.cards', '.two-cols > *',
     '.hours', '.jobs > .job', '.job-summary',
   ];
   const items = [];
@@ -111,62 +111,64 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
   items.forEach((el) => {
     if (seen.has(el)) return; seen.add(el);
-    el.classList.add('reveal'); revealer.observe(el);
+    if (el.getBoundingClientRect().top >= window.innerHeight) revealer.observe(el);
   });
 }
 
-// Pôles : schéma interactif (onglets accessibles + animation)
-const sectors = document.querySelector('.sectors');
-if (sectors) {
-  const tabs = [...sectors.querySelectorAll('.sector-node')];
-  const reduce = reduceMotion;
-  let auto = null;
-  let userTook = false;
+// Pôles de la maison médicale
+const flower = document.querySelector('.sectors');
+if (flower) {
+  const tabs = [...flower.querySelectorAll('.sector-node')];
+  const cycle = flower.querySelector('.cycle');
+  let current = 0;
+  let playing = !reduceMotion;
+  let visible = false;
+  let rotation = -45;
+  const angles = [-45, 45, -135, 135];
 
-  const select = (tab, focus = false) => {
-    tabs.forEach((t) => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  function updatePlayback() {
+    cycle.classList.remove('running');
+    if (playing && visible && !document.hidden) {
+      // Redémarrer la progression au changement de pôle.
+      void cycle.offsetWidth;
+      cycle.classList.add('running');
+    }
+  }
+
+  function select(index, manual = true) {
+    if (manual) playing = false;
+    current = (index + tabs.length) % tabs.length;
+    const active = tabs[current];
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === current));
+      tab.tabIndex = i === current ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = i !== current;
     });
-    sectors.dataset.active = tab.dataset.sector;
-    if (focus) tab.focus();
-  };
-
-  const stopAuto = () => { userTook = true; clearInterval(auto); auto = null; };
+    rotation += ((angles[current] - rotation) % 360 + 540) % 360 - 180;
+    flower.style.setProperty('--angle', rotation + 'deg');
+    flower.dataset.active = active.dataset.sector;
+    updatePlayback();
+  }
 
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => { stopAuto(); select(tab); });
-    tab.addEventListener('mouseenter', () => {
-      if (window.matchMedia('(hover: hover)').matches) { stopAuto(); select(tab); }
-    });
-    tab.addEventListener('keydown', (e) => {
-      const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
-      if (e.key in keys) {
-        e.preventDefault(); stopAuto();
-        select(tabs[(i + keys[e.key] + tabs.length) % tabs.length], true);
-      } else if (e.key === 'Home' || e.key === 'End') {
-        e.preventDefault(); stopAuto();
-        select(e.key === 'Home' ? tabs[0] : tabs[tabs.length - 1], true);
-      }
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', event => {
+      const keys = { ArrowRight:i+1, ArrowDown:i+1, ArrowLeft:i-1, ArrowUp:i-1, Home:0, End:tabs.length-1 };
+      if (!Object.hasOwn(keys, event.key)) return;
+      event.preventDefault();
+      select(keys[event.key]);
+      tabs[current].focus({preventScroll:true});
     });
   });
-
-  // Défilement automatique des pôles tant que le visiteur n'a pas interagi
-  const startAuto = () => {
-    if (reduce || userTook || auto) return;
-    auto = setInterval(() => {
-      const cur = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
-      select(tabs[(cur + 1) % tabs.length]);
-    }, 4500);
-  };
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) { sectors.classList.add('is-visible'); startAuto(); }
-      else { clearInterval(auto); auto = null; }
-    });
-  }, { threshold: 0.35 });
-  io.observe(sectors);
+  cycle.addEventListener('animationend', () => { if (playing && visible) select(current + 1, false); });
+  flower.addEventListener('focusin', e => {
+    if (e.target.closest('.sectors-panels,.sector-node')) { playing = false; updatePlayback(); }
+  });
+  document.addEventListener('visibilitychange', updatePlayback);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) flower.classList.add('bloom');
+    updatePlayback();
+  }, { threshold: 0.18 }).observe(flower);
+  updatePlayback();
 }
